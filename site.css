@@ -14,7 +14,8 @@
   --accent: #234fbd;
   --accent-on: #fff;
   --ember: #ad451e;
-  --name-ink: #a4690c;
+  --name-ink: #c49513;
+  --name-edge: #865d09;
   --year-dot: #c9a33b;
   --accent-ink: #203f91;
   --accent-soft: rgba(35, 79, 189, 0.1);
@@ -48,7 +49,8 @@
   --accent: #a0bfff;
   --accent-on: #071427;
   --ember: #ffa674;
-  --name-ink: #eec16b;
+  --name-ink: #fbd15e;
+  --name-edge: transparent;
   --year-dot: #d9b655;
   --accent-ink: #b6ceff;
   --accent-soft: rgba(160, 191, 255, 0.13);
@@ -76,7 +78,8 @@
     --accent: #a0bfff;
     --accent-on: #071427;
     --ember: #ffa674;
-    --name-ink: #eec16b;
+    --name-ink: #fbd15e;
+    --name-edge: transparent;
     --year-dot: #d9b655;
     --accent-ink: #b6ceff;
     --accent-soft: rgba(160, 191, 255, 0.13);
@@ -251,8 +254,19 @@ h1 {
   letter-spacing: -.035em;
   margin-bottom: 24px;
 }
-.name-tail { display: inline-block; }
-h1 em { font-style: italic; color: var(--name-ink); }
+.name-middle {
+  color: var(--ink-3);
+  font: 500 .42em/1 var(--garamond);
+  letter-spacing: 0;
+  vertical-align: .55em;
+  white-space: nowrap;
+}
+h1 em {
+  font-style: italic;
+  color: var(--name-ink);
+  -webkit-text-stroke: .014em var(--name-edge);
+  paint-order: stroke fill;
+}
 
 .lede { font-size: clamp(17px, 1.6vw, 19.5px); color: var(--ink-2); max-width: 36em; margin: 0 0 22px; }
 .lede strong { color: var(--ink); font-weight: 600; }

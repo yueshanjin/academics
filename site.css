@@ -14,8 +14,8 @@
   --accent: #234fbd;
   --accent-on: #fff;
   --ember: #ad451e;
-  --name-ink: #1945bf;
-  --name-gold: #c9a33b;
+  --name-ink: #a4690c;
+  --year-dot: #c9a33b;
   --accent-ink: #203f91;
   --accent-soft: rgba(35, 79, 189, 0.1);
   --blue: #285eb1;
@@ -48,8 +48,8 @@
   --accent: #a0bfff;
   --accent-on: #071427;
   --ember: #ffa674;
-  --name-ink: #a4c2ff;
-  --name-gold: #d9b655;
+  --name-ink: #eec16b;
+  --year-dot: #d9b655;
   --accent-ink: #b6ceff;
   --accent-soft: rgba(160, 191, 255, 0.13);
   --blue: #a0c2f8;
@@ -76,8 +76,8 @@
     --accent: #a0bfff;
     --accent-on: #071427;
     --ember: #ffa674;
-    --name-ink: #a4c2ff;
-    --name-gold: #d9b655;
+    --name-ink: #eec16b;
+    --year-dot: #d9b655;
     --accent-ink: #b6ceff;
     --accent-soft: rgba(160, 191, 255, 0.13);
     --blue: #a0c2f8;
@@ -243,7 +243,7 @@ h3 { font-weight: 600; font-size: 17px; line-height: 1.35; }
   width: .20em;
   height: .20em;
   border-radius: 50%;
-  background: var(--name-gold);
+  background: var(--year-dot);
 }
 
 h1 {
@@ -252,24 +252,7 @@ h1 {
   margin-bottom: 24px;
 }
 .name-tail { display: inline-block; }
-h1 em {
-  position: relative;
-  isolation: isolate;
-  font-style: italic;
-  color: var(--name-ink);
-}
-h1 em::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  right: -.04em;
-  bottom: .02em;
-  width: .55em;
-  height: max(2px, .032em);
-  border-radius: .03em;
-  transform: rotate(-3deg);
-  background: var(--name-gold);
-}
+h1 em { font-style: italic; color: var(--name-ink); }
 
 .lede { font-size: clamp(17px, 1.6vw, 19.5px); color: var(--ink-2); max-width: 36em; margin: 0 0 22px; }
 .lede strong { color: var(--ink); font-weight: 600; }
@@ -575,7 +558,9 @@ h1 em::after {
   .socials { margin-left: 0; }
   .portrait { width: min(100%, 302px); }
   .portrait-card { border-radius: 82px 82px 10px 10px; }
-  h1 { font-size: clamp(54px, 15vw, 76px); margin-bottom: 20px; }
+  h1 { font-size: clamp(47px, 13vw, 67px); margin-bottom: 18px; }
+  h2 { font-size: clamp(35px, 9.8vw, 50px); }
+  .hero .lede { font-size: 17px; line-height: 1.5; }
   .rotator { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 18px; }
   .rot-window { width: 100%; height: 2.6em; }
   .rot-text { white-space: normal; line-height: 1.28; }

@@ -110,7 +110,7 @@
   /* rotating "currently" line */
   var phrases = [
     'researching RL recipes with Stanford OpenThoughts',
-    'building Altier, an AI travel planner',
+    'leading Altier as founder and board chair',
     'TA-ing Microeconomics Accelerated at CMU',
     'evaluating frontier models on Terminal-Bench Science'
   ];
@@ -216,7 +216,7 @@
   if (!t) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   t.addEventListener('click', function (e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || reduce) return;
     e.preventDefault();
     var r = t.getBoundingClientRect();
     var c = document.createElement('div'); c.className = 'curtain';
@@ -224,9 +224,8 @@
     c.style.setProperty('--cy', (r.top + r.height / 2) + 'px');
     document.body.appendChild(c);
     t.classList.add('is-going'); t.setAttribute('aria-checked', 'true');
-    if (reduce) { location.href = t.href; return; }
     requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('is-on'); }); });
-    setTimeout(function () { location.href = t.href; }, 950);
+    setTimeout(function () { location.href = t.href; }, 550);
   });
   window.addEventListener('pageshow', function (ev) {
     if (ev.persisted) { var c = document.querySelector('.curtain'); if (c) c.remove(); t.classList.remove('is-going'); t.setAttribute('aria-checked', 'false'); }

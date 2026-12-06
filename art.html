@@ -4,54 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Living Canvas · Robert (Yueshan) Jin</title>
-  <meta name="description" content="The art edition of Robert (Yueshan) Jin's academic site: five public-domain paintings, re-read by a machine eye, telling the story of a mathematician, researcher and builder.">
+  <meta name="description" content="A scroll-driven academic portfolio by Robert (Yueshan) Jin, assembled from classical paintings and engravings in a continuous blue canvas.">
   <link rel="canonical" href="https://academics.robertjin.com/art.html">
   <meta property="og:title" content="The Living Canvas · Robert (Yueshan) Jin">
-  <meta property="og:image" content="https://academics.robertjin.com/art-rembrandt.jpg">
-  <meta name="theme-color" content="#0d0a07">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314100b'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='27' fill='none' stroke='%23c9a45c' stroke-width='2'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23efe6d2'%3ERJ%3C/text%3E%3C/svg%3E">
+  <meta property="og:image" content="https://academics.robertjin.com/canvas-valley.webp">
+  <meta name="theme-color" content="#080f1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080f1e'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='27' fill='none' stroke='%239ebde3' stroke-width='2'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23e7f1ff'%3ERJ%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="art-cole.jpg">
   <link rel="stylesheet" href="art.css">
 </head>
 <body>
   <a class="skip" href="#prologue">Skip to content</a>
 
-  <!-- the stage: one WebGL canvas, with a plain-image fallback -->
-  <canvas id="stage" aria-hidden="true"></canvas>
-  <div class="stage-fallback" aria-hidden="true">
-    <img src="art-cole.jpg" alt="" data-i="0">
-    <img src="art-rembrandt.jpg" alt="" data-i="1" loading="lazy">
-    <img src="art-david.jpg" alt="" data-i="2" loading="lazy">
-    <img src="art-turner.jpg" alt="" data-i="3" loading="lazy">
-    <img src="art-friedrich.jpg" alt="" data-i="4" loading="lazy">
+  <div class="stage" aria-hidden="true">
+    <div class="scenery">
+      <div class="set valley" data-set="0">
+        <img class="backdrop" src="canvas-valley.webp" alt="" fetchpriority="high">
+      </div>
+      <div class="set vault" data-set="1">
+        <img class="backdrop" src="canvas-vault.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="prop homer" src="canvas-homer.webp" alt="" decoding="async" fetchpriority="low">
+      </div>
+      <div class="set laboratory" data-set="2">
+        <img class="backdrop" src="canvas-wall.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="prop diagram" src="canvas-apparatus.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="prop lavoisiers" src="canvas-lavoisiers.webp" alt="" decoding="async" fetchpriority="low">
+      </div>
+      <div class="set water" data-set="3">
+        <img class="backdrop" src="canvas-water.webp" alt="" decoding="async" fetchpriority="low">
+      </div>
+      <div class="set night" data-set="4">
+        <img class="backdrop" src="canvas-night.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="prop celestial" src="canvas-celestial.webp" alt="" decoding="async" fetchpriority="low">
+        <img class="prop travellers" src="canvas-travellers.webp" alt="" decoding="async" fetchpriority="low">
+      </div>
+    </div>
+    <div class="orbit"></div>
+    <div class="scholar">
+      <img class="scholar-body" src="canvas-scholar-body.webp" alt="" fetchpriority="high">
+      <img class="scholar-head" src="canvas-scholar-head.webp" alt="" fetchpriority="high">
+    </div>
+    <div class="light"></div>
+    <div class="scrim"></div>
   </div>
-
-  <!-- the persistent subject: an oculus that travels from painting to painting -->
-  <div class="lens" aria-hidden="true">
-    <svg class="lens-ring" viewBox="0 0 200 200">
-      <defs>
-        <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#f3dc9b"/><stop offset=".45" stop-color="#b98a3a"/><stop offset=".7" stop-color="#e9c97e"/><stop offset="1" stop-color="#8a6326"/>
-        </linearGradient>
-        <path id="inscr" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/>
-      </defs>
-      <circle cx="100" cy="100" r="76" fill="none" stroke="url(#gilt)" stroke-width="2.2"/>
-      <circle cx="100" cy="100" r="80" fill="none" stroke="url(#gilt)" stroke-width=".7" opacity=".7"/>
-      <g class="lens-inscription">
-        <text><textPath href="#inscr" startOffset="0">ROBERT · YUESHAN · JIN · OCULUS · MACHINA · VIDET · LUMEN · MMXXVI ·</textPath></text>
-      </g>
-      <g class="lens-ticks" stroke="url(#gilt)" stroke-width="1">
-        <line x1="100" y1="12" x2="100" y2="20"/><line x1="100" y1="180" x2="100" y2="188"/>
-        <line x1="12" y1="100" x2="20" y2="100"/><line x1="180" y1="100" x2="188" y2="100"/>
-      </g>
-    </svg>
-    <div class="lens-cameo"><img src="portrait.jpg" alt=""></div>
-  </div>
-
-  <div class="grain" aria-hidden="true"></div>
 
   <header class="anav">
     <a class="abrand" href="#prologue" aria-label="Robert Jin, back to the beginning">
@@ -62,7 +59,7 @@
         <text class="mg-r" x="10.5" y="33">R</text>
         <text class="mg-j" x="25.5" y="35.5">J</text>
       </svg>
-      <span class="abrand-text"><span>Robert Jin</span><em>The Living Canvas</em></span>
+      <span class="abrand-text">Robert Jin</span>
     </a>
     <nav aria-label="Chapters">
       <ol class="chapters">
@@ -73,50 +70,36 @@
         <li><a href="#epilogue" data-i="4"><span class="num">V</span><span class="lbl">Epilogue</span></a></li>
       </ol>
     </nav>
-    <a class="art-toggle is-on" href="index.html" role="switch" aria-checked="true" aria-label="Art edition (on). Switch to the classic edition">
-      <span class="at-label">Art</span><span class="at-track"><span class="at-knob"></span></span>
-    </a>
+    <a class="art-toggle" href="index.html"><span>Classic view</span><span aria-hidden="true">↗</span></a>
   </header>
-
-  <aside class="placard" aria-live="polite">
-    <span class="pl-num">I</span>
-    <span class="pl-text"><em class="pl-title">View from Mount Holyoke after a Thunderstorm (The Oxbow)</em><span class="pl-meta">Thomas Cole, 1836 · The Met, CC0</span></span>
-  </aside>
 
   <div class="progress-rail" aria-hidden="true"><span></span></div>
 
   <main>
-    <!-- I. PROLOGUE -->
     <section class="chapter" id="prologue" data-i="0" aria-labelledby="t0">
       <div class="opening">
-        <p class="overline">An academic portfolio in five canvases</p>
-        <h1 id="t0" class="paint-title big" style="--img:url(art-cole.jpg)">
-          <span class="pt-paint">Robert Jin</span><span class="pt-ink" aria-hidden="true">Robert Jin</span>
-        </h1>
-        <p class="sub">Yueshan Jin · Carnegie Mellon University · Pittsburgh</p>
-        <p class="scroll-hint"><span>Scroll, and the storm clears</span><i></i></p>
+        <p class="edition">The Living Canvas</p>
+        <h1 id="t0">Robert Jin</h1>
+        <p class="sub">Computational &amp; Applied Mathematics, Carnegie Mellon<br>Founder &amp; Chair of the Board at <a class="altier-link" href="https://www.altiertravel.com/">Altier</a></p>
+        <a class="scroll-hint" href="#prologue-note"><span aria-hidden="true">↓</span> Enter the canvas</a>
       </div>
-      <div class="plate left">
-        <p class="numeral">I. <em>Prologue</em></p>
-        <p class="lead">After a thunderstorm the valley opens up. That is roughly how a good problem feels to me: confusing, and then all at once, legible.</p>
-        <p>I am a sophomore at Carnegie Mellon studying <strong>Computational and Applied Mathematics</strong>, with a minor in Economics. I work on how open-source <strong>large language models</strong> are trained and evaluated, and I build products on top of them.</p>
-        <p class="aside">The gilded oculus you see is my eye on each canvas. It reads the painting the way a model does, in cells of light, and then lets the next world bleed through.</p>
+      <div class="chapter-content left intro" id="prologue-note">
+        <p class="lead">After a thunderstorm the valley opens up. A good problem can feel the same way. What looked like noise begins to take shape.</p>
+        <p>I’m a sophomore at Carnegie Mellon studying <strong>Computational and Applied Mathematics</strong> with a minor in Economics. I work on how open-source <strong>large language models</strong> are trained and evaluated. I’m the <strong>Founder and Chair of the Board</strong> at <a class="altier-link" href="https://www.altiertravel.com/">Altier</a>.</p>
       </div>
     </section>
 
     <!-- II. SCHOLAR -->
     <section class="chapter" id="scholar" data-i="1" aria-labelledby="t1">
-      <div class="ch-head right">
-        <p class="numeral">II.</p>
-        <h2 id="t1" class="paint-title" style="--img:url(art-rembrandt.jpg)"><span class="pt-paint">The Scholar</span><span class="pt-ink" aria-hidden="true">The Scholar</span></h2>
-      </div>
-      <div class="plate right">
-        <p class="lead">Aristotle rests his hand on Homer. Every researcher is touching someone else's work.</p>
+      <div class="chapter-content right">
+        <p class="chapter-label">Research</p>
+        <h2 id="t1">The Scholar</h2>
+        <p class="lead">Rembrandt’s Aristotle rests a hand on Homer. Research starts with work that someone else set in motion.</p>
         <h3>OpenThoughts, Stanford University</h3>
         <p class="when">Undergraduate Researcher · Aug 2026 – present</p>
         <p>With Dr. Benjamin Feuer and Prof. Ludwig Schmidt, I work on mid-training and reinforcement-learning recipes for large open-source models, such as a 67B mixture-of-experts. I also help with <em>Terminal-Bench Science</em>, which measures frontier models on realistic scientific research tasks.</p>
       </div>
-      <div class="plate right">
+      <div class="chapter-content right secondary">
         <h3>Connections in the AI Era</h3>
         <p class="when">Presenter · Pukyong National University, Busan · Aug 2026</p>
         <p>At the 1st International Humanities Workshop on East Asian Youth Studies, I spoke about how AI reshapes the social sciences, and presented the Social World Model: language models as quantitative engines that track and predict collective belief.</p>
@@ -128,17 +111,15 @@
 
     <!-- III. BUILDER -->
     <section class="chapter" id="builder" data-i="2" aria-labelledby="t2">
-      <div class="ch-head left">
-        <p class="numeral">III.</p>
-        <h2 id="t2" class="paint-title" style="--img:url(art-david.jpg)"><span class="pt-paint">The Builder</span><span class="pt-ink" aria-hidden="true">The Builder</span></h2>
-      </div>
-      <div class="plate left">
-        <p class="lead">The Lavoisiers kept a laboratory of glass and brass. Mine is made of models, data and a pitch deck.</p>
-        <h3>Altier</h3>
-        <p class="when">Founder &amp; Project Lead · Pittsburgh · May 2026 – present</p>
+      <div class="chapter-content left">
+        <p class="chapter-label">Altier &amp; Projects</p>
+        <h2 id="t2">The Builder</h2>
+        <p class="lead">Marie-Anne Lavoisier drew the instruments that made the chemistry reproducible. I like the step where an idea becomes something another person can use.</p>
+        <h3><a class="altier-link" href="https://www.altiertravel.com/">Altier</a></h3>
+        <p class="when">Founder &amp; Chair of the Board · Pittsburgh · May 2026 – present</p>
         <p>An all-in-one, LLM-driven platform for planning intercontinental journeys, starting with international students in North America. I built the operating pipeline and the pitch, and I am raising a pre-seed round.</p>
       </div>
-      <div class="plate left">
+      <div class="chapter-content left secondary">
         <h3>An AI guide cane</h3>
         <p class="when">Development Group Lead · Microsoft, Beijing · Jun – Jul 2024</p>
         <p>I led the team that won the 2024 Microsoft Artificial Intelligence Practical Training Camp, with a guide cane on omnidirectional wheels that helps blind people navigate.</p>
@@ -150,12 +131,10 @@
 
     <!-- IV. VOYAGER -->
     <section class="chapter" id="voyager" data-i="3" aria-labelledby="t3">
-      <div class="ch-head left">
-        <p class="numeral">IV.</p>
-        <h2 id="t3" class="paint-title" style="--img:url(art-turner.jpg)"><span class="pt-paint">The Voyager</span><span class="pt-ink" aria-hidden="true">The Voyager</span></h2>
-      </div>
-      <div class="plate left">
-        <p class="lead">Turner painted Venice as light dissolving into water. Teaching feels like that: an idea leaves you and arrives somewhere else, changed.</p>
+      <div class="chapter-content left">
+        <p class="chapter-label">Teaching &amp; Travel</p>
+        <h2 id="t3">The Voyager</h2>
+        <p class="lead">Turner painted Venice as light dissolving into water. Teaching feels like that. An idea leaves you and arrives somewhere else, changed.</p>
         <ol class="route" aria-label="Places">
           <li><span>Beijing</span><em>grew up · RDFZ</em></li>
           <li><span>Pittsburgh</span><em>Carnegie Mellon</em></li>
@@ -163,7 +142,7 @@
           <li><span>Busan</span><em>a talk on AI</em></li>
         </ol>
       </div>
-      <div class="plate left">
+      <div class="chapter-content left secondary">
         <h3>Teaching Assistant, Microeconomics Accelerated</h3>
         <p class="when">Carnegie Mellon · 73-104 · Sep 2026 – present</p>
         <p>I grade quantitative work in game theory and mechanism design for one of CMU's fastest-paced economics courses.</p>
@@ -175,12 +154,10 @@
 
     <!-- V. EPILOGUE -->
     <section class="chapter" id="epilogue" data-i="4" aria-labelledby="t4">
-      <div class="ch-head center">
-        <p class="numeral">V.</p>
-        <h2 id="t4" class="paint-title" style="--img:url(art-friedrich.jpg)"><span class="pt-paint">Epilogue</span><span class="pt-ink" aria-hidden="true">Epilogue</span></h2>
-      </div>
-      <div class="plate center">
-        <p class="lead">Two figures, one moon, and a long conversation. If you would like to have one with me, write.</p>
+      <div class="chapter-content left">
+        <p class="chapter-label">Contact</p>
+        <h2 id="t4">Epilogue</h2>
+        <p class="lead">Two travellers pause under the moon. If there’s something you’d like to talk about, write to me.</p>
         <div class="contact">
           <a href="mailto:yueshanj@andrew.cmu.edu">yueshanj@andrew.cmu.edu</a>
           <a href="https://www.linkedin.com/in/robert-yueshan-jin" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -189,12 +166,17 @@
         </div>
         <a class="back-classic" href="index.html">Return to the classic edition</a>
       </div>
-      <footer class="colophon">
-        <p><strong>Colophon.</strong> Paintings from The Metropolitan Museum of Art Open Access collection, released under CC0: Thomas Cole, <em>The Oxbow</em> (1836); Rembrandt, <em>Aristotle with a Bust of Homer</em> (1653); Jacques-Louis David, <em>Antoine Laurent Lavoisier and Marie Anne Lavoisier</em> (1788); J. M. W. Turner, <em>Venice, from the Porch of Madonna della Salute</em> (c. 1835); Caspar David Friedrich, <em>Two Men Contemplating the Moon</em> (c. 1825–30). The machine-eye lens, ink transitions and grading are rendered live in WebGL. Type: Instrument Serif, Cormorant Garamond, EB Garamond.</p>
-        <p>© <span id="year">2026</span> Robert (Yueshan) Jin</p>
-      </footer>
     </section>
   </main>
+
+  <footer class="colophon" id="credits">
+    <details>
+      <summary>Art credits</summary>
+      <p><strong>Paintings.</strong> The Metropolitan Museum of Art Open Access collection, CC0. Thomas Cole, <a href="https://www.metmuseum.org/art/collection/search/10497"><em>The Oxbow</em></a> (1836); Rembrandt, <a href="https://www.metmuseum.org/art/collection/search/437394"><em>Aristotle with a Bust of Homer</em></a> (1653); Jacques-Louis David, <a href="https://www.metmuseum.org/art/collection/search/436106"><em>Antoine Laurent Lavoisier and Marie Anne Lavoisier</em></a> (1788); J. M. W. Turner, <a href="https://www.metmuseum.org/art/collection/search/437853"><em>Venice, from the Porch of Madonna della Salute</em></a> (c. 1835); Caspar David Friedrich, <a href="https://www.metmuseum.org/art/collection/search/438417"><em>Two Men Contemplating the Moon</em></a> (c. 1825–30).</p>
+      <p><strong>Engravings.</strong> Giovanni Battista Piranesi, <a href="https://www.metmuseum.org/art/collection/search/337060"><em>The Drawbridge</em></a> (c. 1749–50), The Met, public domain. Marie-Anne-Pierrette Paulze Lavoisier, <a href="https://www.loc.gov/item/92517580/">plate IV of <em>Traité élémentaire de chimie</em></a> (1789), Library of Congress. Johann Gabriel Doppelmayr and Johann Baptist Homann, <a href="https://commons.wikimedia.org/wiki/File:The_BL_King%E2%80%99s_Topographical_Collection_-_Hemisphaerium_Coeli_Boreale.jpg"><em>Hemisphaerium Coeli Boreale</em></a> (1730), British Library, public domain.</p>
+    </details>
+    <p>© <span id="year">2026</span> Robert (Yueshan) Jin</p>
+  </footer>
 
   <script src="art.js" defer></script>
 </body>

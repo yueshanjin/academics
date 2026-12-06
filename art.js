@@ -1,7 +1,7 @@
 /* The Living Canvas
  * One eased scroll position drives the set, the actor, and the light.
  * Coordinates are fractions of the viewport. The actor is never swapped
- * during a transition; the head and body keep their own pivots.
+ * during a transition; the rider and the cloak keep their own pivots.
  */
 (() => {
   'use strict';
@@ -15,28 +15,28 @@
   }));
   const sections = [...document.querySelectorAll('.chapter')];
   const links = [...document.querySelectorAll('.chapters a')];
-  const actor = stage.querySelector('.scholar');
-  const head = actor.querySelector('.scholar-head');
+  const actor = stage.querySelector('.rider');
+  const cape = actor.querySelector('.rider-cape');
   const orbit = stage.querySelector('.orbit');
   const rail = document.querySelector('.progress-rail span');
   const reading = matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width: 820px)');
   const pointer = matchMedia('(pointer: fine) and (hover: hover)');
 
-  // Actor: x, foot, scale, angle, opacity, head angle.
+  // Actor: horizontal center, foot position, scale, angle, opacity, cloak angle.
   const desktopPoses = [
-    [.745, 1.10, 1.00, -1.5, 1, -1],
-    [.30, 1.13, .94, 2.8, 1, 2.5],
-    [.57, 1.04, .58, -4.5, .64, -1.8],
-    [.76, 1.11, .81, 3.8, .86, 3],
-    [.97, 1.14, .45, -3.5, 0, -1]
+    [.755, .925, 1, -2, 1, -1.8],
+    [.295, .925, .90, 3.8, .93, 3.5],
+    [.60, .89, .53, -4.5, .63, -2.4],
+    [.77, .95, .87, 5, .96, 2.7],
+    [1.05, 1.11, .48, -3.5, 0, -2]
   ];
   const mobilePoses = [
-    [.54, .76, 1, -1.5, 1, -1],
-    [.37, .73, .90, 2.8, 1, 2.5],
-    [.29, .63, .55, -4.5, .51, -1.8],
-    [.70, .77, .77, 3.8, .86, 3],
-    [.97, .84, .43, -3.5, 0, -1]
+    [.54, .66, 1, -2, 1, -1.8],
+    [.43, .58, .82, 3.8, .93, 3.5],
+    [.31, .58, .54, -4.5, .53, -2.4],
+    [.67, .67, .85, 5, .93, 2.7],
+    [1.06, .85, .42, -3.5, 0, -2]
   ];
 
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -154,12 +154,13 @@
 
   function placeActor(pose, x, y, blend, still) {
     const [anchor, foot, scale, turn, alpha, tilt] = pose;
-    const drift = still ? 0 : Math.sin(clamp(currentScroll / height, 0, 18) * 2.6) * 6;
-    const px = anchor * width + x * 17;
-    const py = foot * height + drift + y * 11 - Math.sin(blend * Math.PI) * 21;
-    actor.style.transform = `translate3d(${px}px, ${py}px, 0) rotate(${turn}deg) scale(${scale})`;
+    const breath = still ? 0 : Math.sin(clamp(currentScroll / height, 0, 18) * 3.1);
+    const lift = Math.sin(blend * Math.PI);
+    const px = anchor * width + x * 20;
+    const py = foot * height + breath * 7 + y * 13 - lift * 29;
+    actor.style.transform = `translate3d(${px}px, ${py}px, 0) rotate(${turn + lift * 3}deg) scale(${scale})`;
     actor.style.opacity = alpha;
-    head.style.transform = `translateX(50%) rotate(${tilt + x * 2}deg)`;
+    cape.style.transform = `translateX(50%) rotate(${tilt + breath * 1.6 + x * 2 + lift * 2}deg)`;
     orbit.style.transform = `translate3d(${(anchor - .5) * width + x * 7}px, ${y * 9 - blend * 14}px, 0) translate(-50%, -50%) scale(${.78 + scale * .22})`;
     orbit.style.opacity = reading.matches ? 0 : alpha * (.72 + Math.sin(blend * Math.PI) * .15);
   }

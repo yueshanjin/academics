@@ -209,3 +209,26 @@
     });
   }
 })();
+
+/* art edition switch: ink curtain then navigate */
+(function () {
+  var t = document.querySelector('.art-toggle');
+  if (!t) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  t.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var r = t.getBoundingClientRect();
+    var c = document.createElement('div'); c.className = 'curtain';
+    c.style.setProperty('--cx', (r.left + r.width / 2) + 'px');
+    c.style.setProperty('--cy', (r.top + r.height / 2) + 'px');
+    document.body.appendChild(c);
+    t.classList.add('is-going'); t.setAttribute('aria-checked', 'true');
+    if (reduce) { location.href = t.href; return; }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('is-on'); }); });
+    setTimeout(function () { location.href = t.href; }, 950);
+  });
+  window.addEventListener('pageshow', function (ev) {
+    if (ev.persisted) { var c = document.querySelector('.curtain'); if (c) c.remove(); t.classList.remove('is-going'); t.setAttribute('aria-checked', 'false'); }
+  });
+})();

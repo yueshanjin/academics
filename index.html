@@ -17,7 +17,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ea4b2b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='38' fill='white'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
   <script>
     (function () {
@@ -44,7 +44,16 @@
   <div class="progress" aria-hidden="true"></div>
 
   <header class="nav" id="top">
-    <a class="brand" href="#top" aria-label="Back to top"><span class="brand-mark">R</span><span class="brand-text">Robert Jin</span></a>
+    <a class="brand" href="#top" aria-label="Robert Jin, back to top">
+      <svg class="monogram" viewBox="0 0 48 52" aria-hidden="true">
+        <ellipse class="mg-outer" cx="24" cy="26" rx="22" ry="24.5"/>
+        <ellipse class="mg-inner" cx="24" cy="26" rx="18.6" ry="21"/>
+        <path class="mg-laurel" d="M12 41c3 3.2 7 4.6 12 4.6s9-1.4 12-4.6M14.5 43.2l-1.6 2.2M18.5 44.9l-.8 2.4M33.5 43.2l1.6 2.2M29.5 44.9l.8 2.4"/>
+        <text class="mg-r" x="10.5" y="33">R</text>
+        <text class="mg-j" x="25.5" y="35.5">J</text>
+      </svg>
+      <span class="brand-text"><span class="bt-name">Robert Jin</span><span class="bt-sub">Carnegie Mellon · MMXXIX</span></span>
+    </a>
     <nav aria-label="Sections">
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
@@ -54,6 +63,9 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <a class="art-toggle" href="art.html" role="switch" aria-checked="false" aria-label="Art edition" data-to="art.html">
+      <span class="at-label">Art</span><span class="at-track"><span class="at-knob"></span></span>
+    </a>
     <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
@@ -124,13 +136,13 @@
     <!-- ABOUT -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="section-head reveal">
-        <span class="kicker">01</span>
+        <span class="kicker">I.</span>
         <h2 id="about-title">About</h2>
       </div>
       <div class="about-grid">
         <div class="prose reveal">
           <p>
-            I'm a sophomore at <a href="https://www.cmu.edu/" target="_blank" rel="noopener">Carnegie Mellon University</a>,
+            I am a sophomore at <a href="https://www.cmu.edu/" target="_blank" rel="noopener">Carnegie Mellon University</a>,
             majoring in Computational and Applied Mathematics with a minor in Economics.
             Math gives me the tools. Economics gives me the questions: incentives, information,
             and how people actually make decisions.
@@ -153,7 +165,6 @@
             <li>LLM post-training</li>
             <li>Reinforcement learning</li>
             <li>Model evaluation</li>
-            <li>AI for science</li>
             <li>Mechanism design</li>
             <li>Game theory</li>
             <li>Computational social science</li>
@@ -161,7 +172,7 @@
           <dl class="facts">
             <div><dt>Major</dt><dd>Computational &amp; Applied Math</dd></div>
             <div><dt>Minor</dt><dd>Economics</dd></div>
-            <div><dt>Graduating</dt><dd>May 2029</dd></div>
+            <div><dt>Graduating</dt><dd>2029</dd></div>
             <div><dt>Languages</dt><dd>English · 中文</dd></div>
           </dl>
         </aside>
@@ -171,7 +182,7 @@
     <!-- NOW -->
     <section class="section" id="now" aria-labelledby="now-title">
       <div class="section-head reveal">
-        <span class="kicker">02</span>
+        <span class="kicker">II.</span>
         <h2 id="now-title">What I'm working on</h2>
       </div>
       <div class="cards">
@@ -199,7 +210,7 @@
     <!-- EXPERIENCE -->
     <section class="section" id="experience" aria-labelledby="exp-title">
       <div class="section-head reveal">
-        <span class="kicker">03</span>
+        <span class="kicker">III.</span>
         <h2 id="exp-title">Experience</h2>
         <div class="filters" role="group" aria-label="Filter experience">
           <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
@@ -292,7 +303,7 @@
     <!-- EDUCATION + SKILLS -->
     <section class="section" id="education" aria-labelledby="edu-title">
       <div class="section-head reveal">
-        <span class="kicker">04</span>
+        <span class="kicker">IV.</span>
         <h2 id="edu-title">Education &amp; skills</h2>
       </div>
       <div class="edu-grid">
@@ -302,7 +313,7 @@
             <div>
               <h3>Carnegie Mellon University</h3>
               <p>B.S. Computational and Applied Mathematics · Minor in Economics</p>
-              <p class="t-meta">Pittsburgh, PA · Expected May 2029</p>
+              <p class="t-meta">Pittsburgh, PA · Expected 2029</p>
             </div>
           </article>
           <article class="edu reveal">
@@ -334,7 +345,7 @@
     <!-- CONTACT -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="contact-card reveal">
-        <span class="kicker">05</span>
+        <span class="kicker">V.</span>
         <h2 id="contact-title">Let's talk.</h2>
         <p>I'm happy to hear about research collaborations, open-source LLM work, or anything Altier-related.</p>
         <div class="cta">
